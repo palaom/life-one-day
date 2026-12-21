@@ -1,0 +1,14 @@
+# Cloudflare Wrangler 本地缓存/登录态（含账号信息，不入库）
+.wrangler/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 临时截图 / 调试脚本
+.tmp_*
+
+# 系统杂项
+.DS_Store
+Thumbs.db
