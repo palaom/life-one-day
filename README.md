@@ -6,7 +6,7 @@
 
 - **在线预览**：https://life-one-day.pages.dev/
 - **GitHub**：https://github.com/palaom/life-one-day
-- **Gitee**：仓库地址待补充
+- **Gitee**：https://gitee.com/palaom/life-one-day
 
 ## 这是什么
 

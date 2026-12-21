@@ -6,7 +6,7 @@
 
 - **Live demo**: https://life-one-day.pages.dev/
 - **GitHub**: https://github.com/palaom/life-one-day
-- **Gitee**: repository URL to be added
+- **Gitee**: https://gitee.com/palaom/life-one-day
 
 ## What is this
 
