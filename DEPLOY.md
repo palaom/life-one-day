@@ -39,6 +39,12 @@ npx wrangler pages deploy deploy --project-name life-one-day --branch main \
   ```
   按输出打开 `https://dash.cloudflare.com/oauth2/device/verify`，输入验证码批准即可。
 
+## 双端仓库 README 分离（GitHub / Gitee）
+- **GitHub**：`README.md` 为英文默认首页；中文版存为 `README.ch.md`，两份开头互挂语言切换链接。
+- **Gitee**：`README.md` 为中文首页；`README.ch.md` 同为中文。
+- 本地 git 基线以 GitHub 为准（本地 `README.md` 保持英文）。推 Gitee 时另开临时副本，把 `README.md` 替换成中文后单独提交推送，推完删除临时副本，**不要**把本地 `README.md` 改成中文再提交，否则会污染 GitHub 基线。
+- 内容同步：改文档先改英文 `README.md`，再把对应改动同步到 `README.ch.md`；两端 `README.ch.md` 内容一致。
+
 ## 注意
 - `*.pages.dev` 在国内直连可能不稳定；如需国内稳定访问，后续可绑自定义域名（需另购/已有域名，CF 可做免费 DNS 托管）。
 - 预览子域（hash 子域）偶发边缘 503 属传播瞬时状态，用主域访问即可。
