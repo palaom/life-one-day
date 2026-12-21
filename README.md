@@ -1,93 +1,93 @@
-# 一日人生体验 · LIFE · ONE · DAY
+# LIFE · ONE · DAY — A Day in Someone Else's Shoes
 
-> 换个躯壳，是否会更好…… 盲抽一个人物，把这一天重新活一遍。
+> Swap bodies. Would it be any better? Blind-draw a person and live their day all over again.
 
-🌐 [English](README.en.md) ｜ 中文（默认）
+🌐 [中文](README.ch.md) ｜ English
 
-- **在线预览**：https://life-one-day.pages.dev/
-- **GitHub**：https://github.com/palaom/life-one-day
-- **Gitee**：https://gitee.com/palaom/life-one-day
+- **Live demo**: https://life-one-day.pages.dev/
+- **GitHub**: https://github.com/palaom/life-one-day
+- **Gitee**: https://gitee.com/palaom/life-one-day
 
-## 这是什么
+## What is this
 
-一个单文件静态网页原型。系统按岗位公开统计随机抽出一个人物（职业、年龄、性别、所在地、处境），时间线从 **00:00 推进到 23:59**；过程中出现事件与决策点，结束后汇总健康、心情、收入、工时等状态，给出一句感性评价与灵魂问题。
+A single-file static web prototype. The system randomly draws a person based on public job statistics — occupation, age, gender, location, and circumstances — then runs a timeline from **00:00 to 23:59**. Events and decision points appear along the way; at the end, health, mood, income, and working hours are summarized with a one-line reflection and a soul-searching question.
 
-> 演示数据，非真实人物；个体数值为估算，非精确统计。
+> Demo data, not real people. Individual figures are estimates, not precise statistics.
 
-## 功能
+## Features
 
-- **盲抽人物**：岗位 × 画像随机，确认后直接开始这一天，不引导反复重抽。
-- **0–24 作息时间轴**：覆盖深夜与跨午夜岗位，含午休、夜间睡眠节点。
-- **决策点**：选项一旦选择即锁定、不可反悔；跳过全天则由系统自动选择。
-- **实时状态**：健康 / 心情 / 收入 / 工时 / 交付五维实时更新。
-- **结算对照**：健康、睡眠、收入、工时四维对照公开参考值与数据来源。
-- **分享**：可复制文字总结，运行时生成分享卡，并提供跨端分享兜底。
+- **Blind draw**: job × profile randomized; once confirmed, the day starts directly — no nudge to re-roll.
+- **0–24 timeline**: covers late-night and cross-midnight shifts, including noon break and overnight sleep nodes.
+- **Decision points**: a choice is locked once made and cannot be undone; skipping the whole day lets the system choose automatically.
+- **Live status**: five dimensions — health / mood / income / hours / delivery — updated in real time.
+- **End-of-day review**: health, sleep, income, and hours compared against public reference values and their sources.
+- **Sharing**: copyable text summary, a runtime-generated share card, and a cross-platform share fallback.
 
-## 内置岗位（18 个）
+## Built-in jobs (18)
 
-计件 / 抽成 / 月薪日结等不同用工形态：
+Different employment types: piece-rate, commission, monthly/daily salaried.
 
-| 岗位 | 薪酬模型 | 岗位 | 薪酬模型 |
+| Job | Pay model | Job | Pay model |
 | --- | --- | --- | --- |
-| 外卖骑手 | 计件 | 夜班护士 | 月薪制 |
-| 网约车司机 | 抽成 | 主治医师 | 月薪制 |
-| 餐饮服务员 | 月薪制 | 律师 | 抽成 |
-| 快递员 | 计件 | 金融分析师 | 月薪制 |
-| 流水线工人 | 月薪制 | 高校教师 | 月薪制 |
-| 行政文员 | 月薪制 | 种粮农户 | 计件 |
-| 机关科员 | 月薪制 | 家政保洁钟点工 | 计件 |
-| 中小学教师 | 月薪制 | 小吃店主 | 抽成 |
-| 软件工程师 | 月薪制 | 分拣小时工 | 计件 |
+| Food delivery rider | Piece-rate | Night-shift nurse | Salaried |
+| Ride-hailing driver | Commission | Attending physician | Salaried |
+| Restaurant server | Salaried | Lawyer | Commission |
+| Courier | Piece-rate | Financial analyst | Salaried |
+| Factory line worker | Salaried | University teacher | Salaried |
+| Office clerk | Salaried | Grain farmer | Piece-rate |
+| Civil servant | Salaried | Housekeeper / hourly cleaner | Piece-rate |
+| School teacher | Salaried | Street-food shop owner | Commission |
+| Software engineer | Salaried | Warehouse hourly sorter | Piece-rate |
 
-## 技术栈
+## Tech stack
 
-- 原生 HTML / CSS / JavaScript，**单文件自包含**，无框架、无构建步骤。
-- 数据内联为 `DB_JOBS` JSON；Python 脚本负责「数据源 → 引擎 → 产物」的本地生成。
-- 字体走 CDN（Noto Sans SC），并带系统字体兜底，CDN 不可用时功能不受影响。
+- Plain HTML / CSS / JavaScript, **single-file self-contained**; no framework, no build step.
+- Data is inlined as the `DB_JOBS` JSON; Python scripts handle the local pipeline "data source → engine → output".
+- Fonts load from CDN (Noto Sans SC) with system-font fallbacks; the app still works if the CDN is unavailable.
 
-## 本地构建
+## Local build
 
 ```bash
-python3 db/build_jobs.py    # 数据源 -> jobs-db.json
-python3 db/build_html.py   # 引擎内嵌 -> index.html
-python3 db/make_og.py       # 仅 og.png 需要重绘时执行
+python3 db/build_jobs.py    # data source -> jobs-db.json
+python3 db/build_html.py    # engine inlined -> index.html
+python3 db/make_og.py       # only when og.png needs redrawing
 cp index.html deploy/index.html
 ```
 
-直接用浏览器打开根目录的 `index.html` 即可预览。
+Open `index.html` in a browser to preview.
 
-## 目录结构
+## Project layout
 
-| 路径 | 说明 |
+| Path | Description |
 | --- | --- |
-| `index.html` | 最终单文件产物（内嵌 18 岗 `DB_JOBS`，无本地静态依赖） |
-| `deploy/index.html` | 上传到 Pages 的部署副本（与根 `index.html` 一致） |
-| `deploy/og.png` | 社交分享默认缩略图（1200×630，Open Graph / Twitter Card） |
-| `db/build_jobs.py` | 岗位数据源 |
-| `db/jobs-db.json` | 数据生成产物 |
-| `db/build_html.py` | 前端引擎 |
-| `db/cities.py` | 地名库（地级市以上真实地名 + 县乡泛称） |
-| `db/make_og.py` | 重绘 `og.png` 的脚本 |
+| `index.html` | Final single-file output (inlined 18-job `DB_JOBS`, no local static deps) |
+| `deploy/index.html` | Pages deployment copy (identical to root `index.html`) |
+| `deploy/og.png` | Default social share thumbnail (1200×630, Open Graph / Twitter Card) |
+| `db/build_jobs.py` | Job data source |
+| `db/jobs-db.json` | Generated data output |
+| `db/build_html.py` | Frontend engine |
+| `db/cities.py` | Place database (real prefecture-level cities + county/town generic labels) |
+| `db/make_og.py` | Script to regenerate `og.png` |
 
-## 部署到 Cloudflare Pages
+## Deploy to Cloudflare Pages
 
-`deploy/` 目录即站点根目录，纯静态、无需构建步骤：
+The `deploy/` directory is the site root; pure static, no build step:
 
 ```bash
 npx wrangler pages deploy deploy --project-name life-one-day --branch main
 ```
 
-## 数据口径与说明
+## Data notes
 
-- 收入基线按 **岗位 × 区域 × 年龄 / 性别** 估算，参考国家统计局分行业平均工资、时间利用调查、农民工监测报告等公开口径。
-- **总报酬（税前总包）**：正式受雇岗 = 税前应发 + 单位承担的养老 / 医疗 / 失业 / 工伤 / 生育保险、住房公积金、企业 / 职业年金等用工成本；计件、抽成、自雇、日结岗按当日实收计，无固定单位缴存。
-- **到手薪资**：税前应发扣除个人承担的社保、公积金及个税后估算；费率按常见区间简化折算，个税未计专项附加扣除。
-- 健康、睡眠、工时参考值取自公开调查与统计口径，详见结算页「参考数据来源」。
+- Income baselines are estimated by **job × region × age / gender**, based on public sources such as NBS industry average wages, time-use surveys, and migrant-worker monitoring reports.
+- **Total compensation (pre-tax package)**: for formal salaried roles, pre-tax pay plus employer-borne social insurance, housing fund, and annuity contributions; piece-rate, commission, self-employed, and daily-wage roles count daily net income with no fixed employer contributions.
+- **Take-home pay**: estimated after individual social insurance, housing fund, and income tax deductions; rates are simplified to common ranges, and special tax deductions are not applied.
+- Health, sleep, and working-hour references come from public surveys and statistical releases; see "Reference sources" on the review page.
 
-## 版本署名
+## Version
 
-**V0.1.0** · 老猫出品
+**V0.1.0** · 老猫出品 (By Lao Mao)
 
 ---
 
-*代码与内容仅供学习演示；页面人物、收入与状态均为随机生成的估算结果。*
+*Code and content are for learning and demonstration only. People, income, and status shown are randomly generated estimates.*
